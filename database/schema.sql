@@ -1,6 +1,15 @@
 -- Executar no mesmo schema em que a tabela PESSOA já existe.
 -- Este script foi escrito para MySQL com suporte a CHECK constraints.
 
+CREATE TABLE IF NOT EXISTS PESSOA (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    cpf VARCHAR(14) NOT NULL UNIQUE,
+    telefone VARCHAR(20),
+    CONSTRAINT pk_pessoa PRIMARY KEY (id)
+) ENGINE = InnoDB;
+
 CREATE TABLE QUADRA (
     id BIGINT NOT NULL AUTO_INCREMENT,
     nome VARCHAR(100) NOT NULL,
