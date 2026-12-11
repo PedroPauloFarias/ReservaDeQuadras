@@ -13,10 +13,10 @@ permissions:
 
 jobs:
   validate-pr-governance:
-     if: github.event_name == 'pull_request'
-    name: Validar Issue, Git Flow e Checklist
-    runs-on: ubuntu-latest
-    steps:
+    if: github.event_name == 'pull_request'
+       name: Validar Issue, Git Flow e Checklist
+       runs-on: ubuntu-latest
+       steps:
       - name: Validar vínculo com Issue e regras de Git Flow
         uses: actions/github-script@v8
         with:
